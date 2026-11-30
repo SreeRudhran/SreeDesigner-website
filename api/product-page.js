@@ -50,7 +50,13 @@ module.exports = (req, res) => {
 
   if (!item) {
     res.setHeader('Content-Type', 'text/html; charset=utf-8');
-    return res.status(200).send(html);
+    const notFoundPath = path.join(__dirname, '../404.html');
+    try {
+      if (fs.existsSync(notFoundPath)) {
+        return res.status(404).send(fs.readFileSync(notFoundPath, 'utf8'));
+      }
+    } catch (e) {}
+    return res.status(404).send('<!DOCTYPE html><html lang="en"><head><meta name="robots" content="noindex, follow"><title>Product Not Found — Sree Designers</title></head><body><h1>Product Not Found</h1><p><a href="/category">Browse All Designs</a></p></body></html>');
   }
 
   const cleanTitle = item.title || 'Custom Bridal Blouse';
@@ -158,7 +164,7 @@ module.exports = (req, res) => {
       "@type": "Brand",
       "name": "Sree Designers & Boutique"
     },
-    "category": item.category || "Bridal Blouse & Maggam Work",
+    "category": item.category || (item.tags && item.tags[0]) || "Bridal Blouse & Maggam Work",
     "offers": {
       "@type": "Offer",
       "url": canonicalUrl,
@@ -171,6 +177,26 @@ module.exports = (req, res) => {
         "@type": "Organization",
         "name": "Sree Designers & Boutique",
         "url": "https://sreedesigners.in/"
+      },
+      "hasMerchantReturnPolicy": {
+        "@type": "MerchantReturnPolicy",
+        "applicableCountry": "IN",
+        "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+        "merchantReturnDays": 7,
+        "returnMethod": "https://schema.org/ReturnInStore",
+        "returnFees": "https://schema.org/FreeReturn"
+      },
+      "shippingDetails": {
+        "@type": "OfferShippingDetails",
+        "shippingRate": {
+          "@type": "MonetaryAmount",
+          "value": "0",
+          "currency": "INR"
+        },
+        "shippingDestination": {
+          "@type": "DefinedRegion",
+          "addressCountry": "IN"
+        }
       }
     }
   };

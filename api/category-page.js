@@ -110,8 +110,8 @@ module.exports = (req, res) => {
 
   // 8. Replace Breadcrumb
   modified = modified.replace(
-    /<span\s+class="breadcrumb-current"\s+id="breadcrumbCat">.*?<\/span>/i,
-    `<span class="breadcrumb-current" id="breadcrumbCat">${escapeHtml(catName)}</span>`
+    /<span(?:\s+class="[^"]*")?\s+id="breadcrumbCat">.*?<\/span>/i,
+    `<span id="breadcrumbCat">${escapeHtml(catName)}</span>`
   );
 
   res.setHeader('Content-Type', 'text/html; charset=utf-8');

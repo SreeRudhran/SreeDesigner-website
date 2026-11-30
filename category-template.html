@@ -10,8 +10,8 @@
   <!-- End Google Tag Manager -->
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Bridal Blouse &amp; Lehenga Designs 2026 | Price Catalog — Sree Designers Coimbatore</title>
-  <meta name="description" content="Browse 50+ bridal blouse &amp; maggam work designs, neck patterns, and wedding lehengas in Coimbatore &amp; Tiruppur. Starting Rs. 1,200 with trial fitting guarantee.">
+  <title>Bridal Blouse &amp; Maggam Catalog | Sree Designers</title>
+  <meta name="description" content="Browse handcrafted bridal blouses, aari maggam work &amp; lehengas in Coimbatore &amp; Tiruppur with custom padded cup trial fittings.">
   
   <!-- SEO & CANONICAL -->
   <link rel="canonical" id="pageCanonical" href="https://sreedesigners.in/category">
@@ -535,17 +535,17 @@
 
   <!-- QUICK CATEGORY SWITCHER PILLS -->
   <div class="cat-pills-bar" id="categoryPillsBar">
-    <a href="category.html?cat=Hand%20Embroidered%20Blouses" class="cat-pill" data-cat="Hand Embroidered Blouses">Hand Embroidered Blouses</a>
-    <a href="category.html?cat=Machine%20Embroidered%20Blouse" class="cat-pill" data-cat="Machine Embroidered Blouse">Machine Embroidered Blouse</a>
-    <a href="category.html?cat=Bridal%20Blouse%20%26%20Maggam%20Work" class="cat-pill" data-cat="Bridal Blouse &amp; Maggam Work">Bridal Blouses &amp; Maggam</a>
-    <a href="category.html?cat=Kurtis%20%26%20Chudidhar" class="cat-pill" data-cat="Kurtis &amp; Chudidhar">Kurtis &amp; Chudidhar</a>
-    <a href="category.html?cat=Lehengas%20%26%20Festive%20Couture" class="cat-pill" data-cat="Lehengas &amp; Festive Couture">Lehengas &amp; Festive</a>
-    <a href="category.html?cat=Frocks%20%26%20Gowns" class="cat-pill" data-cat="Frocks &amp; Gowns">Frocks &amp; Gowns</a>
-    <a href="category.html?cat=Zardozi%20Work" class="cat-pill" data-cat="Zardozi Work">Zardozi Work</a>
-    <a href="category.html?cat=Boat%20Neck" class="cat-pill" data-cat="Boat Neck" style="font-weight:600; border-color:var(--gold);">✨ Boat Neck</a>
-    <a href="category.html?cat=Puff%20Sleeve" class="cat-pill" data-cat="Puff Sleeve" style="font-weight:600; border-color:var(--gold);">✨ Puff Sleeve</a>
-    <a href="category.html?cat=Cutwork" class="cat-pill" data-cat="Cutwork" style="font-weight:600; border-color:var(--gold);">✨ Cutwork</a>
-    <a href="category.html?cat=V-Neck" class="cat-pill" data-cat="V-Neck" style="font-weight:600; border-color:var(--gold);">✨ V-Neck</a>
+    <a href="/category?cat=Hand%20Embroidered%20Blouses" class="cat-pill" data-cat="Hand Embroidered Blouses">Hand Embroidered Blouses</a>
+    <a href="/category?cat=Machine%20Embroidered%20Blouse" class="cat-pill" data-cat="Machine Embroidered Blouse">Machine Embroidered Blouse</a>
+    <a href="/category?cat=Bridal%20Blouse%20%26%20Maggam%20Work" class="cat-pill" data-cat="Bridal Blouse &amp; Maggam Work">Bridal Blouses &amp; Maggam</a>
+    <a href="/category?cat=Kurtis%20%26%20Chudidhar" class="cat-pill" data-cat="Kurtis &amp; Chudidhar">Kurtis &amp; Chudidhar</a>
+    <a href="/category?cat=Lehengas%20%26%20Festive%20Couture" class="cat-pill" data-cat="Lehengas &amp; Festive Couture">Lehengas &amp; Festive</a>
+    <a href="/category?cat=Frocks%20%26%20Gowns" class="cat-pill" data-cat="Frocks &amp; Gowns">Frocks &amp; Gowns</a>
+    <a href="/category?cat=Zardozi%20Work" class="cat-pill" data-cat="Zardozi Work">Zardozi Work</a>
+    <a href="/category?cat=Boat%20Neck" class="cat-pill" data-cat="Boat Neck" style="font-weight:600; border-color:var(--gold);">✨ Boat Neck</a>
+    <a href="/category?cat=Puff%20Sleeve" class="cat-pill" data-cat="Puff Sleeve" style="font-weight:600; border-color:var(--gold);">✨ Puff Sleeve</a>
+    <a href="/category?cat=Cutwork" class="cat-pill" data-cat="Cutwork" style="font-weight:600; border-color:var(--gold);">✨ Cutwork</a>
+    <a href="/category?cat=V-Neck" class="cat-pill" data-cat="V-Neck" style="font-weight:600; border-color:var(--gold);">✨ V-Neck</a>
   </div>
 
   <!-- TRENDING DESIGN HUBS PILLS (DYNAMICALLY MANAGED FROM ADMIN APP) -->
@@ -632,13 +632,13 @@
       (cfg.categories || []).forEach(cat => {
         const norm = cat.toLowerCase().replace(/[^a-z0-9]/g, '');
         const isActive = normActive === norm;
-        html += `<a href="category.html?cat=${encodeURIComponent(cat)}" class="cat-pill ${isActive ? 'active' : ''}" data-cat="${escapeHtml(cat)}">${escapeHtml(cat)}</a>\n`;
+        html += `<a href="/category?cat=${encodeURIComponent(cat)}" class="cat-pill ${isActive ? 'active' : ''}" data-cat="${escapeHtml(cat)}">${escapeHtml(cat)}</a>\n`;
       });
 
       (cfg.featuredMainTabs || []).forEach(tag => {
         const norm = tag.toLowerCase().replace(/[^a-z0-9]/g, '');
         const isActive = normActive === norm;
-        html += `<a href="category.html?cat=${encodeURIComponent(tag)}" class="cat-pill ${isActive ? 'active' : ''}" data-cat="${escapeHtml(tag)}" style="font-weight:600; border-color:var(--gold);">✨ ${escapeHtml(tag)}</a>\n`;
+        html += `<a href="/category?cat=${encodeURIComponent(tag)}" class="cat-pill ${isActive ? 'active' : ''}" data-cat="${escapeHtml(tag)}" style="font-weight:600; border-color:var(--gold);">✨ ${escapeHtml(tag)}</a>\n`;
       });
 
       container.innerHTML = html;
@@ -673,7 +673,7 @@
         const targetTag = c.tag || c.title;
         const norm = targetTag.toLowerCase().replace(/[^a-z0-9]/g, '');
         const isActive = curCat === norm;
-        html += `<a href="category.html?cat=${encodeURIComponent(targetTag)}" class="cat-pill ${isActive ? 'active' : ''}">${escapeHtml(c.title || targetTag)}</a>\n`;
+        html += `<a href="/category?cat=${encodeURIComponent(targetTag)}" class="cat-pill ${isActive ? 'active' : ''}">${escapeHtml(c.title || targetTag)}</a>\n`;
       });
       bar.innerHTML = html;
     }

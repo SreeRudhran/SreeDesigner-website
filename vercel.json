@@ -1,7 +1,7 @@
 {
   "functions": {
     "api/*.js": {
-      "includeFiles": "{js/**,product-template.html,category-template.html}"
+      "includeFiles": "{js/**,product-template.html,category-template.html,404.html}"
     }
   },
   "rewrites": [
@@ -10,15 +10,7 @@
       "destination": "/api/product-page"
     },
     {
-      "source": "/product.html",
-      "destination": "/api/product-page"
-    },
-    {
       "source": "/category",
-      "destination": "/api/category-page"
-    },
-    {
-      "source": "/category.html",
       "destination": "/api/category-page"
     },
     {
@@ -43,10 +35,6 @@
     },
     {
       "source": "/connect",
-      "destination": "/connect.html"
-    },
-    {
-      "source": "/review",
       "destination": "/connect.html"
     },
     {
@@ -92,6 +80,41 @@
     {
       "source": "/blog.html",
       "destination": "/blog",
+      "permanent": true
+    },
+    {
+      "source": "/product.html",
+      "destination": "/product",
+      "permanent": true
+    },
+    {
+      "source": "/category.html",
+      "destination": "/category",
+      "permanent": true
+    },
+    {
+      "source": "/review",
+      "destination": "/connect",
+      "permanent": true
+    },
+    {
+      "source": "/category-template",
+      "destination": "/category",
+      "permanent": true
+    },
+    {
+      "source": "/category-template.html",
+      "destination": "/category",
+      "permanent": true
+    },
+    {
+      "source": "/product-template",
+      "destination": "/product",
+      "permanent": true
+    },
+    {
+      "source": "/product-template.html",
+      "destination": "/product",
       "permanent": true
     },
     {
@@ -288,7 +311,17 @@
           "value": "no-cache, no-store, must-revalidate"
         }
       ]
+    },
+    {
+      "source": "/(category-template|product-template|blog-post)(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
     }
   ],
+  "trailingSlash": false,
   "cleanUrls": true
 }
