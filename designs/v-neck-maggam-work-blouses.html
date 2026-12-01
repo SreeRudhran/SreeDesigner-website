@@ -438,13 +438,19 @@
                  desc.includes(TARGET_TAG) || desc.includes('v neck');
         });
 
+        const normalizeAssetSrc = src => {
+          const s = String(src || '').trim();
+          if (!s || s.startsWith('/') || /^https?:/i.test(s) || /^data:/i.test(s)) return s;
+          return '/' + s;
+        };
+
         const grid = document.getElementById('dynamic-design-grid');
         const sec = document.getElementById('dynamic-creations-section');
         if (grid && sec && matches.length > 0) {
           sec.style.display = 'block';
           grid.innerHTML = matches.map(m => `
             <article class="design-card">
-              <img src="${m.main_image_url || '/assets/images/blog_fitting_guide.webp'}" alt="${m.title || 'V-Neck Blouse'}" width="400" height="260" loading="lazy">
+              <img src="${normalizeAssetSrc(m.main_image_url) || '/assets/images/blog_fitting_guide.webp'}" alt="${m.title || 'V-Neck Blouse'}" width="400" height="260" loading="lazy">
               <h3>${m.title || 'V-Neck Maggam Blouse Design'}</h3>
               <div class="design-price">Starting from ₹${m.starting_price || 2600}</div>
               <p>${(m.description || '').slice(0, 150)}...</p>
