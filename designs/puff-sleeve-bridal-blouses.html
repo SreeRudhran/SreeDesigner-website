@@ -203,13 +203,15 @@
 
     .hero-image-banner { margin-bottom: 48px; border-radius: 20px; overflow: hidden; box-shadow: 0 16px 40px rgba(0,0,0,0.08); }
 
-    .design-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 28px; margin: 40px 0; }
+    .design-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 28px; margin: 40px 0; }
     .design-card {
       background: var(--white); border: 1px solid var(--line); border-radius: 20px; padding: 28px;
       transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
     .design-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(0,0,0,0.08); }
-    .design-card img { width: 100%; height: 260px; object-fit: cover; border-radius: 14px; margin-bottom: 18px; }
+    .design-card figure { margin: 0 0 16px; }
+    .design-card figcaption { font-size: 0.78rem; color: var(--ink-soft); line-height: 1.4; margin-top: 8px; }
+    .design-card img { width: 100%; height: 260px; object-fit: cover; border-radius: 14px; }
     .design-card h3 { font-family: var(--font-serif); font-size: 1.35rem; margin-bottom: 10px; }
     .design-price { font-size: 1.05rem; font-weight: 700; color: var(--gold-dark); margin-bottom: 14px; }
     .design-card p { font-size: 0.95rem; color: #3a3834; line-height: 1.65; margin-bottom: 18px; }
@@ -273,7 +275,10 @@
     </section>
 
     <div class="hero-image-banner">
-      <img src="/assets/images/blouse_wine_purple_puff_sleeve_front.webp" alt="Wine Purple Puff Sleeve Silk Blouse Design with Kundan Work Sree Designers" width="1080" height="580" loading="eager" decoding="async">
+      <figure style="margin:0;">
+        <img src="/assets/images/blouse_wine_purple_puff_sleeve_front.webp" alt="Wine purple silk puff sleeve bridal blouse with turquoise kundan cuff tailored by Sree Designers" width="1200" height="900" loading="eager" decoding="async" style="border-radius:20px 20px 0 0;">
+        <figcaption style="padding:12px 20px; background:var(--white); font-size:0.85rem; color:var(--ink-soft); text-align:center;">Structured vintage puff sleeve blouse tailored with breathable internal netting stay in Coimbatore &amp; Tiruppur.</figcaption>
+      </figure>
     </div>
 
     <!-- 4 SIGNATURE PUFF SLEEVE STYLES GRID -->
@@ -283,7 +288,10 @@
     <div class="design-grid">
       <!-- Card 1 -->
       <article class="design-card">
-        <img src="/assets/images/blouse_wine_purple_puff_sleeve_detail.webp" alt="Wine Purple Raw Silk Puff Sleeve with Brocade Pleats" width="400" height="260" loading="lazy">
+        <figure>
+          <img src="/assets/images/blouse_wine_purple_puff_sleeve_detail.webp" alt="Wine purple raw silk box-pleated puff sleeve blouse with turquoise kundan border cuff" width="1200" height="900" loading="lazy">
+          <figcaption>Raw silk box pleats anchored over a fitted kundan-stone elbow cuff.</figcaption>
+        </figure>
         <h3>1. Royal Wine Purple Box-Pleated Puff</h3>
         <div class="design-price">Starting from ₹2,200</div>
         <p>Crisply tailored box pleats crafted in rich raw silk with contrasting turquoise blue kundan stone borders along the cuff and delicate zardozi highlights.</p>
@@ -292,7 +300,10 @@
 
       <!-- Card 2 -->
       <article class="design-card">
-        <img src="/assets/images/blouse_red_tissue_scallop_sleeve.webp" alt="Metallic Gold Tissue Puff Sleeve with Scallop Border" width="400" height="260" loading="lazy">
+        <figure>
+          <img src="/assets/images/blouse_red_tissue_scallop_sleeve.webp" alt="Metallic gold tissue silk puff sleeve bridal blouse with scalloped aari cuff border" width="1200" height="900" loading="lazy">
+          <figcaption>Golden tissue sleeve gathers finished with a scalloped zardozi cuff.</figcaption>
+        </figure>
         <h3>2. Metallic Tissue Balloon Puff with Scallop Cuff</h3>
         <div class="design-price">Starting from ₹2,500</div>
         <p>Luminous shimmering gold tissue silk shaped into high-volume balloon gathers, finished with a fine handcrafted scalloped Aari embroidery wrist cuff.</p>
@@ -301,7 +312,10 @@
 
       <!-- Card 3 -->
       <article class="design-card">
-        <img src="/assets/images/blouse_bottle_green_zigzag_sleeve.webp" alt="Chevron Zigzag Embroidered Puff Sleeve" width="400" height="260" loading="lazy">
+        <figure>
+          <img src="/assets/images/blouse_bottle_green_zigzag_sleeve.webp" alt="Bottle green chevron zigzag embroidered sheer net puff sleeve bridal blouse" width="768" height="1024" loading="lazy">
+          <figcaption>Sheer net sleeve embroidered in multi-tier chevron aari pattern.</figcaption>
+        </figure>
         <h3>3. Sheer Net Chevron Zigzag Puff Sleeve</h3>
         <div class="design-price">Starting from ₹2,800</div>
         <p>Modern illusion sheer net sleeve gathered at the shoulder cap, accented with multi-tier chevron aari threadwork and hanging crystal drop latkans.</p>
@@ -310,12 +324,27 @@
 
       <!-- Card 4 -->
       <article class="design-card">
-        <img src="/assets/images/blog_sleeve_designs.webp" alt="Vintage South Indian Kanchipuram Brocade Puff Sleeve" width="400" height="260" loading="lazy">
+        <figure>
+          <img src="/assets/images/blog_sleeve_designs.webp" alt="Heritage Kanchipuram zari border pleated puff sleeve saree blouse for bridal wear" width="1376" height="768" loading="lazy">
+          <figcaption>Authentic Kanchipuram gold zari border paired with structured crown pleats.</figcaption>
+        </figure>
         <h3>4. Heritage Kanchipuram Zari Border Puff</h3>
         <div class="design-price">Starting from ₹1,800</div>
         <p>The timeless South Indian grandmother's vintage silhouette: wide authentic gold zari border along the elbow crowned with delicate silk pleats.</p>
         <a href="https://wa.me/919976344673?text=Hi%20Sree%20Designers,%20I%20would%20like%20to%20order%20the%20Heritage%20Kanchipuram%20Puff%20Sleeve%20Blouse." target="_blank" rel="noopener noreferrer" class="btn-enquire">Enquire on WhatsApp</a>
       </article>
+    </div>
+
+    <!-- FEATURED CATALOG PIECE & STUDIO BOOKING LINKS -->
+    <div style="background: var(--white); border: 1px solid var(--line); border-left: 4px solid var(--gold-dark); border-radius: 16px; padding: 24px 28px; margin: 32px 0;">
+      <h2 style="font-family:var(--font-serif); font-size:1.35rem; margin-bottom:8px;">Shop Featured Puff Sleeve Piece &amp; Book Studio Measurement</h2>
+      <p style="font-size:0.96rem; color:#3a3834; margin-bottom:10px;">
+        View all angles and customization details for our <a href="/product?id=prod-real-wine-purple-puff-sleeve" style="font-weight:600;">Wine Purple Puff Sleeve Blouse with Turquoise Kundan Work →</a>, or book your arm-circumference fitting in store:
+      </p>
+      <p style="font-size:0.94rem; margin:0;">
+        <a href="/locations/bridal-blouse-stitching-coimbatore" style="font-weight:600;">Book Coimbatore bridal blouse stitching at Samalapuram studio</a> ·
+        <a href="/locations/bridal-blouse-stitching-tiruppur" style="font-weight:600;">Book Tiruppur studio fitting at Karnempettai</a>
+      </p>
     </div>
 
     <!-- DYNAMIC LIVE ATELIER CATALOG (AUTO-SYNCED FROM ADMIN APP) -->
