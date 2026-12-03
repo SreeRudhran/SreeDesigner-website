@@ -19,11 +19,10 @@
     (function(){
       try {
         var sp = new URLSearchParams(window.location.search);
-        var id = sp.get('id') || sp.get('slug');
-        if (id) {
-          var clean = encodeURIComponent(id);
-          var c = document.getElementById('pageCanonical');
-          if (c) c.setAttribute('href', 'https://sreedesigners.in/product?id=' + clean);
+        var id = sp.get('id');
+        var c = document.getElementById('pageCanonical');
+        if (id && c && c.getAttribute('href') === 'https://sreedesigners.in/product') {
+          c.setAttribute('href', 'https://sreedesigners.in/product?id=' + encodeURIComponent(id));
         }
       } catch(e) {}
     })();
@@ -924,7 +923,7 @@
       <span>/</span>
       <a href="index.html#services">Collection &amp; Craftsmanship</a>
       <span>/</span>
-      <span id="breadcrumbTitle">Grand Regal Peacock Maggam Blouse</span>
+      <span id="breadcrumbTitle">Custom Bridal Blouse</span>
     </div>
 
     <!-- MAIN PRODUCT SHOWCASE HERO (INSPIRED BY REFERENCE IMAGE 1) -->
@@ -945,25 +944,20 @@
 
       <!-- PRODUCT SPECIFICATION & ORDER PANEL -->
       <div class="product-info-panel">
-        <span class="product-category-tag" id="productCategoryTag">BRIDAL ATELIER · HAND ZARDOZI</span>
-        <h1 class="product-title" id="productTitle">Grand Regal Peacock Maggam Bridal Blouse</h1>
+        <span class="product-category-tag" id="productCategoryTag">BRIDAL ATELIER</span>
+        <h1 class="product-title" id="productTitle">Bespoke Bridal Blouse Tailoring</h1>
         
-        <div class="rating-row">
-          <span class="stars">★★★★★</span>
-          <span class="review-count"><strong>4.9</strong> (48 Verified Bride Reviews)</span>
-        </div>
-
         <div class="price-wrap">
           <span class="price-main" id="productPrice">Starting from ₹1,800</span>
         </div>
 
         <p id="productDesc" style="color:var(--ink-soft); font-size:0.95rem; margin-bottom:28px; line-height:1.65;">
-          Custom South Indian bridal silk blouse featuring hand-stitched gold zardozi wires, ruby kundan stone embellishments, a teardrop back neck cutout, and high-density peacock sleeve motifs. Includes custom padded cup fittings and silk lining.
+          Custom South Indian bridal silk blouse tailored to your exact measurements at our Samalapuram &amp; Karnempettai ateliers with padded cup options and breathable lining.
         </p>
 
         <!-- ACTION BUTTONS -->
         <div class="action-buttons-row">
-          <a id="btnProductWhatsApp" href="https://wa.me/919976344673?text=Hi%20Sree%20Designers,%20I%20want%20to%20order%20the%20Grand%20Regal%20Peacock%20Maggam%20Bridal%20Blouse." target="_blank" rel="noopener noreferrer" class="btn-action-primary">Enquire on WhatsApp →</a>
+          <a id="btnProductWhatsApp" href="https://wa.me/919976344673?text=Hi%20Sree%20Designers,%20I%20would%20like%20to%20enquire%20about%20a%20Custom%20Bridal%20Blouse." target="_blank" rel="noopener noreferrer" class="btn-action-primary">Enquire on WhatsApp →</a>
           <a id="btnProductInstagram" href="#" target="_blank" rel="noopener noreferrer" class="btn-action-outline" style="display:none; border-color:#e1306c; color:#e1306c;">📸 View on Instagram ↗</a>
           <a href="index.html#enquiry" class="btn-action-outline">Book Fitting Trial</a>
         </div>
@@ -982,15 +976,12 @@
       </div>
     </section>
 
-    <!-- RATINGS & REVIEWS SECTION -->
+    <!-- CLIENT FITTING TESTIMONIALS -->
     <section class="reviews-section">
       <div class="reviews-head">
         <div>
-          <h2>Ratings &amp; Client Reviews (48)</h2>
-          <p style="color:var(--ink-soft); font-size:0.9rem; margin-top:4px;">Showing verified trial fitting reviews from brides across Coimbatore &amp; Tiruppur.</p>
-        </div>
-        <div style="font-size:0.85rem; font-weight:600; background:var(--white); border:1px solid var(--line); padding:8px 16px; border-radius:999px;">
-          Filter by: ★ 5 Stars (48)
+          <h2>Boutique Client Testimonials</h2>
+          <p style="color:var(--ink-soft); font-size:0.9rem; margin-top:4px;">Showing trial fitting feedback from brides across Coimbatore &amp; Tiruppur.</p>
         </div>
       </div>
 
@@ -1171,12 +1162,22 @@
     }
 
     async function findItemById(idOrSlug, allItems) {
-      if (!idOrSlug) return allItems[0] || null;
+      if (!idOrSlug) return null;
       return allItems.find(i =>
         String(i.id) === String(idOrSlug) ||
         (i.slug && i.slug === idOrSlug) ||
-        String(i.id).toLowerCase() === String(idOrSlug).toLowerCase()
-      ) || allItems[0] || null;
+        String(i.id).toLowerCase() === String(idOrSlug).toLowerCase() ||
+        (i.slug && i.slug.toLowerCase() === String(idOrSlug).toLowerCase())
+      ) || null;
+    }
+
+    function truncateWordsClient(text, maxLen) {
+      const clean = String(text || '').replace(/\s+/g, ' ').trim();
+      if (clean.length <= maxLen) return clean;
+      let cut = clean.slice(0, maxLen + 1);
+      const sp = cut.lastIndexOf(' ');
+      cut = sp > Math.floor(maxLen * 0.5) ? cut.slice(0, sp) : clean.slice(0, maxLen);
+      return cut.replace(/[\s\-–—|:;,./&]+$/, '').replace(/\s+(?:with|and|for|of|in|on|to|the|a|an)$/i, '').replace(/[\s\-–—|:;,./&]+$/, '').trim();
     }
 
     async function loadDynamicProductPage() {
@@ -1192,10 +1193,11 @@
       const cleanDesc = typeof window.sanitizeProductText === 'function' ? window.sanitizeProductText(rawDesc) : rawDesc.replace(/(?:&;)+/g, ' ').trim();
       const cleanTitle = typeof window.sanitizeProductText === 'function' ? window.sanitizeProductText(item.title || '') : (item.title || '');
 
-      document.title = `${cleanTitle} — Sree Designers & Boutique`;
+      const TITLE_SUFFIX = ' | Sree Designers';
+      document.title = `${truncateWordsClient(cleanTitle, 60 - TITLE_SUFFIX.length)}${TITLE_SUFFIX}`;
       const metaDesc = document.querySelector('meta[name="description"]');
       if (metaDesc) {
-        metaDesc.setAttribute('content', cleanDesc || `Handcrafted ${cleanTitle} tailored at Sree Designers studio in Samalapuram & Karnempettai.`);
+        metaDesc.setAttribute('content', truncateWordsClient(cleanDesc || `Handcrafted ${cleanTitle} tailored at Sree Designers studio in Samalapuram & Karnempettai.`, 155));
       }
 
       // 2. DYNAMIC BREADCRUMBS

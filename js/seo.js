@@ -151,7 +151,7 @@ const AtelierSEO = {
     });
     const price = typeof showcaseItem.starting_price === 'number' ? showcaseItem.starting_price : (parseInt(showcaseItem.starting_price) || 2500);
 
-    this.setJsonLd('seo-schema-product', {
+    const schemaObj = {
       "@context": "https://schema.org/",
       "@type": "Product",
       "@id": `https://sreedesigners.in/product?id=${encodeURIComponent(skuId)}#product`,
@@ -213,15 +213,20 @@ const AtelierSEO = {
             }
           }
         }
-      },
-      "aggregateRating": {
+      }
+    };
+
+    if (showcaseItem.rating_value && Number(showcaseItem.review_count) > 0) {
+      schemaObj.aggregateRating = {
         "@type": "AggregateRating",
-        "ratingValue": "4.9",
-        "reviewCount": "184",
+        "ratingValue": String(showcaseItem.rating_value),
+        "reviewCount": String(showcaseItem.review_count),
         "bestRating": "5",
         "worstRating": "1"
-      }
-    });
+      };
+    }
+
+    this.setJsonLd('seo-schema-product', schemaObj);
   },
 
   // 5. BlogPosting + Author + FAQPage Schema
