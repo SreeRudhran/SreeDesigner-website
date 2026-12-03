@@ -3370,7 +3370,7 @@ function renderShowcaseCard(item, index = 0, totalCount = 1, isMainPageView = fa
         <button type="button" class="btn-sm btn-featured ${isFeatured ? 'active' : ''}" onclick="handleToggleFeatured('${safeId}')" style="${isFeatured ? 'background:#fef3c7; color:#92400e; border:1.5px solid #d97706; font-weight:700; cursor:pointer;' : 'background:#f8fafc; color:#64748b; border:1px solid #cbd5e1; cursor:pointer;'}" title="${isFeatured ? 'Currently showing on Main Page. Click to remove.' : 'Click to show on Main Page'}">
           ${isFeatured ? '⭐ Live on Main Page' : '☆ Show on Main Page'}
         </button>
-        <a href="product?id=${safeSlug}" target="_blank" rel="noopener noreferrer" class="btn-sm btn-preview">Preview</a>
+        <a href="/product?id=${safeSlug}" target="_blank" rel="noopener noreferrer" class="btn-sm btn-preview">Preview</a>
         <button type="button" class="btn-sm btn-edit" onclick="openEditShowcase('${safeId}')">Edit</button>
         <button type="button" class="btn-sm btn-delete" onclick="deleteShowcase('${safeId}')">Delete</button>
       </div>

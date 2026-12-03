@@ -204,7 +204,7 @@ const AtelierAdmin = {
           </div>
         </div>
         <div style="display:flex; gap:8px; flex-shrink:0;">
-          <a href="product.html?id=${encodeURIComponent(item.id || item.slug)}" target="_blank" class="nav-cta" style="padding:6px 14px; font-size:0.75rem; text-decoration:none;">Preview</a>
+          <a href="/product?id=${encodeURIComponent(item.id || item.slug)}" target="_blank" class="nav-cta" style="padding:6px 14px; font-size:0.75rem; text-decoration:none;">Preview</a>
           <button class="nav-cta" style="padding:6px 14px; font-size:0.75rem; background:#dc2626; border:none; cursor:pointer;" onclick="AtelierAdmin.deleteShowcase('${item.id}')">Delete</button>
         </div>
       </div>

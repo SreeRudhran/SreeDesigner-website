@@ -118,23 +118,6 @@
       "permanent": true
     },
     {
-      "source": "/blog-post",
-      "has": [
-        {
-          "type": "query",
-          "key": "id",
-          "value": "blog-(?<slug>.*)"
-        }
-      ],
-      "destination": "/blog/:slug",
-      "permanent": true
-    },
-    {
-      "source": "/blog-post",
-      "destination": "/blog",
-      "permanent": true
-    },
-    {
       "source": "/blog/blog-:slug",
       "destination": "/blog/:slug",
       "permanent": true
