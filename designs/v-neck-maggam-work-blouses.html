@@ -203,13 +203,15 @@
 
     .hero-image-banner { margin-bottom: 48px; border-radius: 20px; overflow: hidden; box-shadow: 0 16px 40px rgba(0,0,0,0.08); }
 
-    .design-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 28px; margin: 40px 0; }
+    .design-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 28px; margin: 40px 0; }
     .design-card {
       background: var(--white); border: 1px solid var(--line); border-radius: 20px; padding: 28px;
       transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
     .design-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(0,0,0,0.08); }
-    .design-card img { width: 100%; height: 260px; object-fit: cover; border-radius: 14px; margin-bottom: 18px; }
+    .design-card figure { margin: 0 0 16px; }
+    .design-card figcaption { font-size: 0.78rem; color: var(--ink-soft); line-height: 1.4; margin-top: 8px; }
+    .design-card img { width: 100%; height: 260px; object-fit: cover; border-radius: 14px; }
     .design-card h3 { font-family: var(--font-serif); font-size: 1.35rem; margin-bottom: 10px; }
     .design-price { font-size: 1.05rem; font-weight: 700; color: var(--gold-dark); margin-bottom: 14px; }
     .design-card p { font-size: 0.95rem; color: #3a3834; line-height: 1.65; margin-bottom: 18px; }
@@ -273,7 +275,10 @@
     </section>
 
     <div class="hero-image-banner">
-      <img src="/assets/images/blouse_peacock_green_v_neck_back.webp" alt="Peacock Green V-Neck Bridal Aari Work Blouse Sree Designers" width="1080" height="580" loading="eager" decoding="async">
+      <figure style="margin:0;">
+        <img src="/assets/images/blouse_peacock_green_v_neck_back.webp" alt="Peacock green deep V-neck bridal aari blouse with sheer yellow net panel stitched at Sree Designers" width="1024" height="768" loading="eager" decoding="async" style="border-radius:20px 20px 0 0;">
+        <figcaption style="padding:12px 20px; background:var(--white); font-size:0.85rem; color:var(--ink-soft); text-align:center;">Bias-reinforced plunging V-neck bridal couture with zero gaping at Sree Designers Coimbatore &amp; Tiruppur.</figcaption>
+      </figure>
     </div>
 
     <!-- 4 SIGNATURE V-NECK STYLES GRID -->
@@ -283,7 +288,10 @@
     <div class="design-grid">
       <!-- Card 1 -->
       <article class="design-card">
-        <img src="/assets/images/blouse_peacock_green_v_neck_back.webp" alt="Peacock Green Plunging V-Neck with Sheer Yellow Net" width="400" height="260" loading="lazy">
+        <figure>
+          <img src="/assets/images/blouse_peacock_green_v_neck_back.webp" alt="Peacock green plunging V-neck raw silk blouse veiled with sheer yellow net back and micro zari" width="1024" height="768" loading="lazy">
+          <figcaption>Plunging back V-neck reinforced with sheer yellow crystal-sprinkled net.</figcaption>
+        </figure>
         <h3>1. Illusion Yellow Net Deep V-Neck</h3>
         <div class="design-price">Starting from ₹2,500</div>
         <p>Rich peacock green raw silk with a dramatic plunging V-neck back veiled in fine golden-yellow sheer net with micro golden crystal sprinkles.</p>
@@ -292,7 +300,10 @@
 
       <!-- Card 2 -->
       <article class="design-card">
-        <img src="/assets/images/blouse_peacock_green_front_neck.webp" alt="Front V-Neck with Hand Zardozi Floral Border" width="400" height="260" loading="lazy">
+        <figure>
+          <img src="/assets/images/blouse_peacock_green_front_neck.webp" alt="Sculpted front V-neck peacock green silk blouse framed with hand zardozi floral vine embroidery" width="1024" height="768" loading="lazy">
+          <figcaption>Anatomical front V-neck cut with stay-tape support and built-in bust cups.</figcaption>
+        </figure>
         <h3>2. Sculpted Front V-Neck with Zardozi Vine</h3>
         <div class="design-price">Starting from ₹2,200</div>
         <p>A modest yet elongating front V-neckline framed in delicate metallic French knots, gold cutdana beads, and built-in bra-free memory foam padding.</p>
@@ -301,7 +312,10 @@
 
       <!-- Card 3 -->
       <article class="design-card">
-        <img src="/assets/images/blouse_magenta_emerald_kundan_back.webp" alt="V-Neck Back with Emerald Kundan Stone Leaves" width="400" height="260" loading="lazy">
+        <figure>
+          <img src="/assets/images/blouse_magenta_emerald_kundan_back.webp" alt="Magenta sweetheart V-neck back silk blouse bordered with emerald green kundan stone leaves" width="1200" height="900" loading="lazy">
+          <figcaption>Emerald kundan stone leaf clusters tracing a curved sweetheart V-back.</figcaption>
+        </figure>
         <h3>3. Emerald Kundan Sweetheart V-Neck</h3>
         <div class="design-price">Starting from ₹3,200</div>
         <p>Sweetheart-curved V-neckline outlined with rich emerald green kundan stone leaf motifs and hanging pearl drops for reception silk sarees.</p>
@@ -310,12 +324,27 @@
 
       <!-- Card 4 -->
       <article class="design-card">
-        <img src="/assets/images/blouse_bridal_red_maggam_back.webp" alt="Bridal Red Heavy Maggam Cutwork V-Neck" width="400" height="260" loading="lazy">
+        <figure>
+          <img src="/assets/images/blouse_bridal_red_maggam_back.webp" alt="Bridal red heavy maggam zardozi cutwork V-neck back neck silk blouse for Muhurtham" width="450" height="600" loading="lazy">
+          <figcaption>Heavy antique gold zardozi maggam embroidery framing a bridal V-back.</figcaption>
+        </figure>
         <h3>4. Grand Muhurtham Maggam V-Neck</h3>
         <div class="design-price">Starting from ₹5,500</div>
         <p>Heirloom heavy antique gold zardozi wires, kundan stones, and scalloped cutwork converging into a breathtaking bridal V-neck back silhouette.</p>
         <a href="https://wa.me/919976344673?text=Hi%20Sree%20Designers,%20I%20would%20like%20to%20order%20the%20Grand%20Muhurtham%20V-Neck%20Blouse." target="_blank" rel="noopener noreferrer" class="btn-enquire">Enquire on WhatsApp</a>
       </article>
+    </div>
+
+    <!-- FEATURED CATALOG PIECE & STUDIO BOOKING LINKS -->
+    <div style="background: var(--white); border: 1px solid var(--line); border-left: 4px solid var(--gold-dark); border-radius: 16px; padding: 24px 28px; margin: 32px 0;">
+      <h2 style="font-family:var(--font-serif); font-size:1.35rem; margin-bottom:8px;">Shop Featured V-Neck Catalog Piece &amp; Book Local Trial Fittings</h2>
+      <p style="font-size:0.96rem; color:#3a3834; margin-bottom:10px;">
+        Inspect close-up embroidery details on our <a href="/product?id=prod-real-peacock-green-v-neck" style="font-weight:600;">Peacock Green V-Neck Blouse Design with Floral Aari Work →</a>, or book an anatomical measurement fitting:
+      </p>
+      <p style="font-size:0.94rem; margin:0;">
+        <a href="/locations/bridal-blouse-stitching-coimbatore" style="font-weight:600;">Book Coimbatore bridal blouse stitching at Samalapuram studio</a> ·
+        <a href="/locations/bridal-blouse-stitching-tiruppur" style="font-weight:600;">Book Tiruppur studio fitting at Karnempettai</a>
+      </p>
     </div>
 
     <!-- DYNAMIC LIVE ATELIER CATALOG (AUTO-SYNCED FROM ADMIN APP) -->
@@ -409,13 +438,19 @@
                  desc.includes(TARGET_TAG) || desc.includes('v neck');
         });
 
+        const normalizeAssetSrc = src => {
+          const s = String(src || '').trim();
+          if (!s || s.startsWith('/') || /^https?:/i.test(s) || /^data:/i.test(s)) return s;
+          return '/' + s;
+        };
+
         const grid = document.getElementById('dynamic-design-grid');
         const sec = document.getElementById('dynamic-creations-section');
         if (grid && sec && matches.length > 0) {
           sec.style.display = 'block';
           grid.innerHTML = matches.map(m => `
             <article class="design-card">
-              <img src="${m.main_image_url || '/assets/images/blog_fitting_guide.webp'}" alt="${m.title || 'V-Neck Blouse'}" width="400" height="260" loading="lazy">
+              <img src="${normalizeAssetSrc(m.main_image_url) || '/assets/images/blog_fitting_guide.webp'}" alt="${m.title || 'V-Neck Blouse'}" width="400" height="260" loading="lazy">
               <h3>${m.title || 'V-Neck Maggam Blouse Design'}</h3>
               <div class="design-price">Starting from ₹${m.starting_price || 2600}</div>
               <p>${(m.description || '').slice(0, 150)}...</p>

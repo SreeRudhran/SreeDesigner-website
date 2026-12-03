@@ -203,13 +203,15 @@
 
     .hero-image-banner { margin-bottom: 48px; border-radius: 20px; overflow: hidden; box-shadow: 0 16px 40px rgba(0,0,0,0.08); }
 
-    .design-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 28px; margin: 40px 0; }
+    .design-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 28px; margin: 40px 0; }
     .design-card {
       background: var(--white); border: 1px solid var(--line); border-radius: 20px; padding: 28px;
       transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
     .design-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(0,0,0,0.08); }
-    .design-card img { width: 100%; height: 260px; object-fit: cover; border-radius: 14px; margin-bottom: 18px; }
+    .design-card figure { margin: 0 0 16px; }
+    .design-card figcaption { font-size: 0.78rem; color: var(--ink-soft); line-height: 1.4; margin-top: 8px; }
+    .design-card img { width: 100%; height: 260px; object-fit: cover; border-radius: 14px; }
     .design-card h3 { font-family: var(--font-serif); font-size: 1.35rem; margin-bottom: 10px; }
     .design-price { font-size: 1.05rem; font-weight: 700; color: var(--gold-dark); margin-bottom: 14px; }
     .design-card p { font-size: 0.95rem; color: #3a3834; line-height: 1.65; margin-bottom: 18px; }
@@ -273,7 +275,10 @@
     </section>
 
     <div class="hero-image-banner">
-      <img src="/assets/images/blog_boat_neck.webp" alt="Bridal Boat Neck Blouse Design with Aari Embroidery Sree Designers" width="1080" height="580" loading="eager" decoding="async">
+      <figure style="margin:0;">
+        <img src="/assets/images/blog_boat_neck.webp" alt="Bridal royal silk boat neck saree blouse with sheer net yoke and gold aari border stitched at Sree Designers Coimbatore" width="1376" height="768" loading="eager" decoding="async" style="border-radius:20px 20px 0 0;">
+        <figcaption style="padding:12px 20px; background:var(--white); font-size:0.85rem; color:var(--ink-soft); text-align:center;">Hand-crafted silk boat neck embroidery drafted to collarbone curvature at Sree Designers Coimbatore &amp; Tiruppur.</figcaption>
+      </figure>
     </div>
 
     <!-- 4 SIGNATURE BOAT NECK STYLES GRID -->
@@ -283,7 +288,10 @@
     <div class="design-grid">
       <!-- Card 1 -->
       <article class="design-card">
-        <img src="/assets/images/blog_boat_neck.webp" alt="Boat Neck Blouse with Sheer Net &amp; Gold Zardozi Border" width="400" height="260" loading="lazy">
+        <figure>
+          <img src="/assets/images/blog_boat_neck.webp" alt="Royal silk boat neck blouse with sheer illusion back and antique gold zardozi border" width="1376" height="768" loading="lazy">
+          <figcaption>Sheer illusion tulle yoke edged with micro gold beads and dabka threadwork.</figcaption>
+        </figure>
         <h3>1. Royal Aari Boat Neck with Sheer Illusion</h3>
         <div class="design-price">Starting from ₹2,200</div>
         <p>A classic horizontal boat cut bordered by micro golden beads and delicate zardozi vine threadwork. Perfect for engagement sarees and Kanchipuram silks.</p>
@@ -292,7 +300,10 @@
 
       <!-- Card 2 -->
       <article class="design-card">
-        <img src="/assets/images/blouse_silver_grey_keyhole_back.webp" alt="Boat Neck Front with Keyhole Cutout Back Blouse" width="400" height="260" loading="lazy">
+        <figure>
+          <img src="/assets/images/blouse_silver_grey_keyhole_back.webp" alt="Silver grey boat neck front silk blouse paired with purple kundan teardrop keyhole back cutout" width="1200" height="900" loading="lazy">
+          <figcaption>Silver-grey silk boat front with purple kundan bordered circular back cutout.</figcaption>
+        </figure>
         <h3>2. Front Boat Neck with Circular Keyhole Back</h3>
         <div class="design-price">Starting from ₹2,500</div>
         <p>Modest aristocratic front boat neckline paired with a dramatic circular or teardrop keyhole back framed in two-tier kundan stones and antique cutdana beads.</p>
@@ -301,7 +312,10 @@
 
       <!-- Card 3 -->
       <article class="design-card">
-        <img src="/assets/images/blouse_royal_purple_illusion_net_back.webp" alt="High-Brocade Boat Neck with Floral Sleeve Work" width="400" height="260" loading="lazy">
+        <figure>
+          <img src="/assets/images/blouse_royal_purple_illusion_net_back.webp" alt="Royal purple brocade boat neck silk blouse with sea green contrast illusion sheer net back" width="450" height="600" loading="lazy">
+          <figcaption>Dual-tone raw silk boat neck paired with sea-green illusion net floral work.</figcaption>
+        </figure>
         <h3>3. Brocade Silk Boat Neck with Contrast Sheer</h3>
         <div class="design-price">Starting from ₹1,800</div>
         <p>Structured pure raw silk boat neckline complemented by dual-tone sheer net back paneling and elbow-length sleeves with rich Kanchipuram zari borders.</p>
@@ -310,12 +324,27 @@
 
       <!-- Card 4 -->
       <article class="design-card">
-        <img src="/assets/images/blouse_bridal_red_maggam_back.webp" alt="Bridal Heavy Maggam Cutwork Boat Neck Blouse" width="400" height="260" loading="lazy">
+        <figure>
+          <img src="/assets/images/blouse_bridal_red_maggam_back.webp" alt="Bridal red heavy maggam zardozi boat neck blouse with scalloped cutwork back frame" width="450" height="600" loading="lazy">
+          <figcaption>Heirloom bridal red maggam boat neck with contoured padded cups.</figcaption>
+        </figure>
         <h3>4. Heavy Bridal Maggam Work Boat Neck</h3>
         <div class="design-price">Starting from ₹4,500</div>
         <p>Dense heirloom zardozi embroidery sweeping across the collarbones down into a scalloped back cutwork frame. Built with built-in anatomical padded cups.</p>
         <a href="https://wa.me/919976344673?text=Hi%20Sree%20Designers,%20I%20would%20like%20to%20order%20the%20Bridal%20Maggam%20Boat%20Neck%20Blouse." target="_blank" rel="noopener noreferrer" class="btn-enquire">Enquire on WhatsApp</a>
       </article>
+    </div>
+
+    <!-- FEATURED CATALOG PIECE & STUDIO BOOKING LINKS -->
+    <div style="background: var(--white); border: 1px solid var(--line); border-left: 4px solid var(--gold-dark); border-radius: 16px; padding: 24px 28px; margin: 32px 0;">
+      <h2 style="font-family:var(--font-serif); font-size:1.35rem; margin-bottom:8px;">Shop Featured Boat Neck Catalog Piece &amp; Book Local Trial Fittings</h2>
+      <p style="font-size:0.96rem; color:#3a3834; margin-bottom:10px;">
+        Inspect close-up embroidery angles on our <a href="/product?id=prod-real-purple-contrast-net" style="font-weight:600;">Royal Purple Boat Neck Blouse with Sea Green Net Back →</a>, or book an anatomical measurement session at our boutiques:
+      </p>
+      <p style="font-size:0.94rem; margin:0;">
+        <a href="/locations/bridal-blouse-stitching-coimbatore" style="font-weight:600;">Book Coimbatore bridal blouse stitching at Samalapuram studio</a> ·
+        <a href="/locations/bridal-blouse-stitching-tiruppur" style="font-weight:600;">Book Tiruppur studio fitting at Karnempettai</a>
+      </p>
     </div>
 
     <!-- DYNAMIC LIVE ATELIER CATALOG (AUTO-SYNCED FROM ADMIN APP) -->
@@ -409,13 +438,19 @@
                  desc.includes(TARGET_TAG);
         });
 
+        const normalizeAssetSrc = src => {
+          const s = String(src || '').trim();
+          if (!s || s.startsWith('/') || /^https?:/i.test(s) || /^data:/i.test(s)) return s;
+          return '/' + s;
+        };
+
         const grid = document.getElementById('dynamic-design-grid');
         const sec = document.getElementById('dynamic-creations-section');
         if (grid && sec && matches.length > 0) {
           sec.style.display = 'block';
           grid.innerHTML = matches.map(m => `
             <article class="design-card">
-              <img src="${m.main_image_url || '/assets/images/blog_boat_neck.webp'}" alt="${m.title || 'Boat Neck Blouse'}" width="400" height="260" loading="lazy">
+              <img src="${normalizeAssetSrc(m.main_image_url) || '/assets/images/blog_boat_neck.webp'}" alt="${m.title || 'Boat Neck Blouse'}" width="400" height="260" loading="lazy">
               <h3>${m.title || 'Boat Neck Blouse Design'}</h3>
               <div class="design-price">Starting from ₹${m.starting_price || 2200}</div>
               <p>${(m.description || '').slice(0, 150)}...</p>

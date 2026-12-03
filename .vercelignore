@@ -1,0 +1,20 @@
+# Audit reports & changelogs (not for production web serving)
+seo-baseline-report.md
+CHANGELOG-seo.md
+
+# Local / root helper scripts & scratch files
+bg_remover.js
+/phase*.js
+/check_*.js
+/verify_*.js
+/audit*.js
+/crawl*.js
+/*.py
+/*.ps1
+/*.sh
+scratch/
+raw_uploads/
+*.bak
+*.bak*
+*.backup
+*.log

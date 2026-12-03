@@ -203,13 +203,15 @@
 
     .hero-image-banner { margin-bottom: 48px; border-radius: 20px; overflow: hidden; box-shadow: 0 16px 40px rgba(0,0,0,0.08); }
 
-    .design-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 28px; margin: 40px 0; }
+    .design-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 28px; margin: 40px 0; }
     .design-card {
       background: var(--white); border: 1px solid var(--line); border-radius: 20px; padding: 28px;
       transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
     .design-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(0,0,0,0.08); }
-    .design-card img { width: 100%; height: 260px; object-fit: cover; border-radius: 14px; margin-bottom: 18px; }
+    .design-card figure { margin: 0 0 16px; }
+    .design-card figcaption { font-size: 0.78rem; color: var(--ink-soft); line-height: 1.4; margin-top: 8px; }
+    .design-card img { width: 100%; height: 260px; object-fit: cover; border-radius: 14px; }
     .design-card h3 { font-family: var(--font-serif); font-size: 1.35rem; margin-bottom: 10px; }
     .design-price { font-size: 1.05rem; font-weight: 700; color: var(--gold-dark); margin-bottom: 14px; }
     .design-card p { font-size: 0.95rem; color: #3a3834; line-height: 1.65; margin-bottom: 18px; }
@@ -273,7 +275,10 @@
     </section>
 
     <div class="hero-image-banner">
-      <img src="/assets/images/blouse_red_tissue_scallop_back.webp" alt="Red Tissue Scalloped Cutwork Bridal Blouse Sree Designers" width="1080" height="580" loading="eager" decoding="async">
+      <figure style="margin:0;">
+        <img src="/assets/images/blouse_red_tissue_scallop_back.webp" alt="Crimson red silk and gold tissue scalloped cutwork back neck bridal blouse by Sree Designers" width="1200" height="900" loading="eager" decoding="async" style="border-radius:20px 20px 0 0;">
+        <figcaption style="padding:12px 20px; background:var(--white); font-size:0.85rem; color:var(--ink-soft); text-align:center;">Hand-carved scalloped border and sheer mesh reinforced cutwork back neck in Coimbatore &amp; Tiruppur.</figcaption>
+      </figure>
     </div>
 
     <!-- 4 SIGNATURE CUTWORK STYLES GRID -->
@@ -283,7 +288,10 @@
     <div class="design-grid">
       <!-- Card 1 -->
       <article class="design-card">
-        <img src="/assets/images/blouse_red_tissue_scallop_back.webp" alt="Crimson Red Tissue Scalloped Cutwork Back Neck" width="400" height="260" loading="lazy">
+        <figure>
+          <img src="/assets/images/blouse_red_tissue_scallop_back.webp" alt="Crimson red tissue silk blouse with multi-scallop golden vine cutwork back and sleeves" width="1200" height="900" loading="lazy">
+          <figcaption>Metallic tissue sleeve border with heat-sealed floral scallop cutwork.</figcaption>
+        </figure>
         <h3>1. Scalloped Golden Vine Cutwork</h3>
         <div class="design-price">Starting from ₹2,800</div>
         <p>Luminous crimson silk accented with delicate golden tissue elbow sleeves with multi-scalloped floral cutwork embroidery and micro cutdana beads.</p>
@@ -292,7 +300,10 @@
 
       <!-- Card 2 -->
       <article class="design-card">
-        <img src="/assets/images/blouse_bridal_red_maggam_back.webp" alt="Bridal Heavy Maggam Cutwork Back Neck Blouse" width="400" height="260" loading="lazy">
+        <figure>
+          <img src="/assets/images/blouse_bridal_red_maggam_back.webp" alt="Bridal red pure raw silk cutout back blouse with dense maggam embroidery and sheer illusion net" width="450" height="600" loading="lazy">
+          <figcaption>Bridal Muhurtham cutout back reinforced with translucent organza mesh.</figcaption>
+        </figure>
         <h3>2. Grand Muhurtham Scallop Cutout</h3>
         <div class="design-price">Starting from ₹5,500</div>
         <p>Showstopper bridal pure raw silk cutout back neck with illusion sheer net, heavy floral maggam elbow sleeves, and emerald crystal drop latkans.</p>
@@ -301,7 +312,10 @@
 
       <!-- Card 3 -->
       <article class="design-card">
-        <img src="/assets/images/blouse_bridal_kanchipuram_red_back.webp" alt="Kanchipuram Border Cutwork Arch Back Neck" width="400" height="260" loading="lazy">
+        <figure>
+          <img src="/assets/images/blouse_bridal_kanchipuram_red_back.webp" alt="Temple arch cutwork back neck Kanchipuram bridal silk blouse with French knot floral rosettes" width="1080" height="1080" loading="lazy">
+          <figcaption>Temple arch zardozi cutwork back aligned to Kanchipuram zari border.</figcaption>
+        </figure>
         <h3>3. Temple Arch Cutwork Back Neck</h3>
         <div class="design-price">Starting from ₹4,200</div>
         <p>Heirloom Kanchipuram zari border framed into an architectural temple arch cutwork back, enriched with French knot floral rosettes and kundan stones.</p>
@@ -310,12 +324,27 @@
 
       <!-- Card 4 -->
       <article class="design-card">
-        <img src="/assets/images/blouse_magenta_emerald_kundan_back.webp" alt="Teardrop Keyhole Cutwork Blouse with Emerald Kundan" width="400" height="260" loading="lazy">
+        <figure>
+          <img src="/assets/images/blouse_magenta_emerald_kundan_back.webp" alt="Magenta silk teardrop leaf cutwork back neck blouse framed with emerald green kundan stones" width="1200" height="900" loading="lazy">
+          <figcaption>Teardrop cutout edged with emerald kundan stones and antique gold beads.</figcaption>
+        </figure>
         <h3>4. Teardrop Leaf Cutwork Back</h3>
         <div class="design-price">Starting from ₹3,200</div>
         <p>Graceful teardrop back cutout framed with vivid emerald green kundan stone leaves, antique gold beads, and comfortable cotton inner lining.</p>
         <a href="https://wa.me/919976344673?text=Hi%20Sree%20Designers,%20I%20would%20like%20to%20order%20the%20Teardrop%20Cutwork%20Blouse." target="_blank" rel="noopener noreferrer" class="btn-enquire">Enquire on WhatsApp</a>
       </article>
+    </div>
+
+    <!-- FEATURED CATALOG PIECE & STUDIO BOOKING LINKS -->
+    <div style="background: var(--white); border: 1px solid var(--line); border-left: 4px solid var(--gold-dark); border-radius: 16px; padding: 24px 28px; margin: 32px 0;">
+      <h2 style="font-family:var(--font-serif); font-size:1.35rem; margin-bottom:8px;">Shop Featured Cutwork Catalog Piece &amp; Book Studio Fittings</h2>
+      <p style="font-size:0.96rem; color:#3a3834; margin-bottom:10px;">
+        Inspect full angles and cutwork stitching details on our <a href="/product?id=prod-real-crimson-red-tissue-scallop" style="font-weight:600;">Red Scallop Cutwork Blouse with Gold Tissue Sleeve →</a>, or schedule your custom trial fitting:
+      </p>
+      <p style="font-size:0.94rem; margin:0;">
+        <a href="/locations/bridal-blouse-stitching-coimbatore" style="font-weight:600;">Book Coimbatore bridal blouse stitching at Samalapuram studio</a> ·
+        <a href="/locations/bridal-blouse-stitching-tiruppur" style="font-weight:600;">Book Tiruppur studio fitting at Karnempettai</a>
+      </p>
     </div>
 
     <!-- DYNAMIC LIVE ATELIER CATALOG (AUTO-SYNCED FROM ADMIN APP) -->
@@ -409,13 +438,19 @@
                  desc.includes(TARGET_TAG) || desc.includes('scallop');
         });
 
+        const normalizeAssetSrc = src => {
+          const s = String(src || '').trim();
+          if (!s || s.startsWith('/') || /^https?:/i.test(s) || /^data:/i.test(s)) return s;
+          return '/' + s;
+        };
+
         const grid = document.getElementById('dynamic-design-grid');
         const sec = document.getElementById('dynamic-creations-section');
         if (grid && sec && matches.length > 0) {
           sec.style.display = 'block';
           grid.innerHTML = matches.map(m => `
             <article class="design-card">
-              <img src="${m.main_image_url || '/assets/images/blouse_red_scallop_tissue_elbow.webp'}" alt="${m.title || 'Cutwork Blouse'}" width="400" height="260" loading="lazy">
+              <img src="${normalizeAssetSrc(m.main_image_url) || '/assets/images/blouse_red_scallop_tissue_elbow.webp'}" alt="${m.title || 'Cutwork Blouse'}" width="400" height="260" loading="lazy">
               <h3>${m.title || 'Cutwork Blouse Design'}</h3>
               <div class="design-price">Starting from ₹${m.starting_price || 2800}</div>
               <p>${(m.description || '').slice(0, 150)}...</p>
