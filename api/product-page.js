@@ -27,6 +27,36 @@ function escapeHtml(str) {
     .replace(/'/g, '&#39;');
 }
 
+function truncateWords(text, maxLen) {
+  const clean = String(text || '').replace(/\s+/g, ' ').trim();
+  if (clean.length <= maxLen) return clean;
+  let cut = clean.slice(0, maxLen + 1);
+  const lastSpace = cut.lastIndexOf(' ');
+  if (lastSpace > Math.floor(maxLen * 0.5)) {
+    cut = cut.slice(0, lastSpace);
+  } else {
+    cut = clean.slice(0, maxLen);
+  }
+  return cut
+    .replace(/[\s\-–—|:;,./&]+$/, '')
+    .replace(/\s+(?:with|and|for|of|in|on|to|the|a|an)$/i, '')
+    .replace(/[\s\-–—|:;,./&]+$/, '')
+    .trim();
+}
+
+function sendNotFound(res) {
+  res.setHeader('Content-Type', 'text/html; charset=utf-8');
+  res.setHeader('X-Robots-Tag', 'noindex, nofollow');
+  res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
+  const notFoundPath = path.join(__dirname, '../404.html');
+  try {
+    if (fs.existsSync(notFoundPath)) {
+      return res.status(404).send(fs.readFileSync(notFoundPath, 'utf8'));
+    }
+  } catch (e) {}
+  return res.status(404).send('<!DOCTYPE html><html lang="en"><head><meta name="robots" content="noindex, nofollow"><title>Product Not Found — Sree Designers</title></head><body><h1>Product Not Found</h1><p><a href="/category">Browse All Designs</a></p></body></html>');
+}
+
 module.exports = (req, res) => {
   const html = getBaseHtml();
   if (!html) {
@@ -35,11 +65,9 @@ module.exports = (req, res) => {
 
   const idOrSlug = (req.query.id || req.query.slug || '').trim();
 
-  // If no product ID requested, serve baseline product template
+  // Empty or missing product ID returns 404 + noindex to avoid soft-404 duplicate indexing
   if (!idOrSlug) {
-    res.setHeader('Content-Type', 'text/html; charset=utf-8');
-    res.setHeader('Cache-Control', 'public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800');
-    return res.status(200).send(html);
+    return sendNotFound(res);
   }
 
   // Find product in catalog
@@ -49,19 +77,15 @@ module.exports = (req, res) => {
   );
 
   if (!item) {
-    res.setHeader('Content-Type', 'text/html; charset=utf-8');
-    const notFoundPath = path.join(__dirname, '../404.html');
-    try {
-      if (fs.existsSync(notFoundPath)) {
-        return res.status(404).send(fs.readFileSync(notFoundPath, 'utf8'));
-      }
-    } catch (e) {}
-    return res.status(404).send('<!DOCTYPE html><html lang="en"><head><meta name="robots" content="noindex, follow"><title>Product Not Found — Sree Designers</title></head><body><h1>Product Not Found</h1><p><a href="/category">Browse All Designs</a></p></body></html>');
+    return sendNotFound(res);
   }
 
-  const cleanTitle = item.title || 'Custom Bridal Blouse';
+  const cleanTitle = (item.title || 'Custom Bridal Blouse').replace(/\s+/g, ' ').trim();
   const rawDesc = item.description || item.short_desc || 'Handcrafted bespoke South Indian bridal blouse tailored at Sree Designers Coimbatore.';
   const cleanDesc = rawDesc.replace(/\s+/g, ' ').trim();
+  const TITLE_SUFFIX = ' | Sree Designers';
+  const metaTitle = `${truncateWords(cleanTitle, 60 - TITLE_SUFFIX.length)}${TITLE_SUFFIX}`;
+  const metaDesc = truncateWords(cleanDesc, 155);
   const canonicalUrl = `https://sreedesigners.in/product?id=${encodeURIComponent(item.id)}`;
   const price = item.starting_price || 1800;
   
@@ -72,10 +96,10 @@ module.exports = (req, res) => {
 
   let modified = html;
 
-  // 1. Replace <title>
+  // 1. Replace <title> (<=60 chars)
   modified = modified.replace(
     /<title>.*?<\/title>/i,
-    `<title>${escapeHtml(cleanTitle)} | Sree Designers Coimbatore</title>`
+    `<title>${escapeHtml(metaTitle)}</title>`
   );
 
   // 2. Replace <link rel="canonical" ...>
@@ -84,20 +108,20 @@ module.exports = (req, res) => {
     `<link rel="canonical" id="pageCanonical" href="${canonicalUrl}">`
   );
 
-  // 3. Replace <meta name="description" ...>
+  // 3. Replace <meta name="description" ...> (<=155 chars)
   modified = modified.replace(
     /<meta\s+name="description"\s+content="[^"]*"/i,
-    `<meta name="description" content="${escapeHtml(cleanDesc)}"`
+    `<meta name="description" content="${escapeHtml(metaDesc)}"`
   );
 
-  // 4. Replace OpenGraph and Twitter tags
+  // 4. Replace OpenGraph and Twitter tags (synced to <=60 / <=155 caps)
   modified = modified.replace(
     /<meta\s+property="og:title"\s+content="[^"]*"/i,
-    `<meta property="og:title" content="${escapeHtml(cleanTitle)} | Sree Designers"`
+    `<meta property="og:title" content="${escapeHtml(metaTitle)}"`
   );
   modified = modified.replace(
     /<meta\s+property="og:description"\s+content="[^"]*"/i,
-    `<meta property="og:description" content="${escapeHtml(cleanDesc)}"`
+    `<meta property="og:description" content="${escapeHtml(metaDesc)}"`
   );
   modified = modified.replace(
     /<meta\s+property="og:url"\s+content="[^"]*"/i,
@@ -109,11 +133,11 @@ module.exports = (req, res) => {
   );
   modified = modified.replace(
     /<meta\s+name="twitter:title"\s+content="[^"]*"/i,
-    `<meta name="twitter:title" content="${escapeHtml(cleanTitle)} | Sree Designers"`
+    `<meta name="twitter:title" content="${escapeHtml(metaTitle)}"`
   );
   modified = modified.replace(
     /<meta\s+name="twitter:description"\s+content="[^"]*"/i,
-    `<meta name="twitter:description" content="${escapeHtml(cleanDesc)}"`
+    `<meta name="twitter:description" content="${escapeHtml(metaDesc)}"`
   );
   modified = modified.replace(
     /<meta\s+name="twitter:image"\s+content="[^"]*"/i,
