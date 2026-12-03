@@ -3156,10 +3156,16 @@
             return;
           }
 
+          const normalizeAssetSrc = src => {
+            const s = String(src || '').trim();
+            if (!s || s.startsWith('/') || /^https?:/i.test(s) || /^data:/i.test(s)) return s;
+            return '/' + s;
+          };
+
           row.innerHTML = products.map(item => {
             const title = (item.title || 'Bespoke Bridal Blouse').replace(/"/g, '&quot;');
             const price = (parseFloat(item.starting_price) || 1800).toLocaleString('en-IN');
-            const img = (item.main_image_url || 'assets/images/service_bridal.webp').replace(/"/g, '&quot;');
+            const img = (normalizeAssetSrc(item.main_image_url) || '/assets/images/service_bridal.webp').replace(/"/g, '&quot;');
             const safeSlug = encodeURIComponent(String(item.id || item.slug || ''));
             const waMsg = encodeURIComponent(`Hi Sree Designers, I would like to enquire about the ${item.title || 'Bridal Blouse'}.`);
             const igUrl = item.instagram_url ? item.instagram_url.replace(/"/g, '&quot;') : '';
@@ -3170,7 +3176,7 @@
               <article class="our-work-card" data-category="${catAttr}">
                 <div class="our-work-img-wrap" style="position:relative; aspect-ratio:1/1; display:flex; align-items:center; justify-content:center; background:#faf8f5;">
                   <a href="/product?id=${safeSlug}" style="display:flex; align-items:center; justify-content:center; width:100%; height:100%;">
-                    <img src="${img}" alt="${title}" class="our-work-img" width="600" height="600" loading="lazy" decoding="async" onerror="this.src='assets/images/service_bridal.webp'" style="object-fit:cover; object-position:center 20%; max-width:100%; max-height:100%; width:100%; height:100%; padding:0; box-sizing:border-box;">
+                    <img src="${img}" alt="${title}" class="our-work-img" width="600" height="600" loading="lazy" decoding="async" onerror="this.src='/assets/images/service_bridal.webp'" style="object-fit:cover; object-position:center 20%; max-width:100%; max-height:100%; width:100%; height:100%; padding:0; box-sizing:border-box;">
                   </a>
                   ${igUrl ? `
                     <a href="${igUrl}" target="_blank" rel="noopener noreferrer" title="View original post on Instagram" style="position:absolute; top:12px; right:12px; background:rgba(28,27,24,0.78); color:#fff; font-size:0.72rem; font-weight:600; padding:4px 10px; border-radius:999px; backdrop-filter:blur(6px); display:flex; align-items:center; gap:5px; text-decoration:none; z-index:3; border:1px solid rgba(255,255,255,0.2);">

@@ -1577,9 +1577,12 @@
         .map(post => {
           const postUrl = post.slug || ('/blog/' + (post.id || '').replace(/^blog-/, ''));
           if (existingHrefs.has(postUrl)) return '';
-          let imgPath = post.featured_image || 'assets/images/bridal_blouse.webp';
-          if (imgPath.startsWith('/')) imgPath = imgPath.substring(1);
-          const imgSrc = window.location.protocol === 'file:' ? ('../' + imgPath) : ('/' + imgPath);
+          const rawImg = String(post.featured_image || '').trim() || 'assets/images/bridal_blouse.webp';
+          let imgSrc = rawImg;
+          if (!/^https?:/i.test(rawImg) && !/^data:/i.test(rawImg)) {
+            const relImg = rawImg.replace(/^\/+/, '');
+            imgSrc = window.location.protocol === 'file:' ? ('../' + relImg) : ('/' + relImg);
+          }
           const safeTitle = String(post.title || 'Bridal Guide').replace(/"/g, '&quot;');
           const safeCat = String(post.category || 'Bridal Trends').replace(/"/g, '&quot;');
           return `

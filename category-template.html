@@ -63,9 +63,9 @@
   <meta name="twitter:image" content="https://sreedesigners.in/assets/images/blouse_bridal_kanchipuram_red_flatlay.webp">
 
   <!-- FAVICONS -->
-  <link rel="icon" type="image/png" href="assets/images/logo.png">
-  <link rel="apple-touch-icon" href="assets/images/logo.png">
-  <link rel="shortcut icon" href="assets/images/logo.png">
+  <link rel="icon" type="image/png" href="/assets/images/logo.png">
+  <link rel="apple-touch-icon" href="/assets/images/logo.png">
+  <link rel="shortcut icon" href="/assets/images/logo.png">
 
   <!-- GOOGLE ANALYTICS (GA4) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-2BF1WGE5QN"></script>
@@ -511,7 +511,7 @@
   <!-- HEADER -->
   <header>
     <a href="/" class="brand" aria-label="Sree Designers Home">
-      <img src="assets/images/logo.png" alt="Sree Designers Logo" width="64" height="64" style="height:64px; width:64px; object-fit:contain; border-radius:50%; background:#faf7f4; border:1.5px solid rgba(197, 155, 39, 0.4); padding:3px; box-shadow:0 3px 10px rgba(0,0,0,0.08); flex-shrink:0;">
+      <img src="/assets/images/logo.png" alt="Sree Designers Logo" width="64" height="64" style="height:64px; width:64px; object-fit:contain; border-radius:50%; background:#faf7f4; border:1.5px solid rgba(197, 155, 39, 0.4); padding:3px; box-shadow:0 3px 10px rgba(0,0,0,0.08); flex-shrink:0;">
       <div class="brand-name">
         Sree Designers
         <span>Boutique &amp; Bridal Atelier</span>
@@ -577,7 +577,7 @@
   </footer>
 
   <!-- MASTER CATALOG -->
-  <script src="js/catalogData.js?v=20261103_v2" defer></script>
+  <script src="/js/catalogData.js?v=20261103_v2" defer></script>
 
   <script>
     function getCategoryProducts(categoryName) {
@@ -768,9 +768,15 @@
         return;
       }
 
+      const normalizeAssetSrc = src => {
+        const s = String(src || '').trim();
+        if (!s || s.startsWith('/') || /^https?:/i.test(s) || /^data:/i.test(s)) return s;
+        return '/' + s;
+      };
+
       container.innerHTML = items.map(item => {
         const salePrice = parseFloat(item.starting_price) || 1800;
-        const rawImg = item.main_image_url || 'assets/images/service_bridal.webp';
+        const rawImg = normalizeAssetSrc(item.main_image_url) || '/assets/images/service_bridal.webp';
         const safeImg = escapeHtml(rawImg);
         const cleanTitle = typeof window.sanitizeProductText === 'function' ? window.sanitizeProductText(item.title || '') : (item.title || '');
         const cleanDesc = typeof window.sanitizeProductText === 'function' ? window.sanitizeProductText(item.description || '') : (item.description || '').replace(/(?:&;)+/g, ' ').trim();
@@ -782,7 +788,7 @@
         return `
           <div class="cat-product-card">
             <div class="cat-product-img-wrap" style="position:relative; aspect-ratio:1/1; background:#faf8f5; display:flex; align-items:center; justify-content:center;">
-              <img src="${safeImg}" alt="${safeTitle}" class="cat-product-img" width="400" height="400" loading="lazy" decoding="async" style="aspect-ratio:1/1; object-fit:cover; object-position:center 20%; padding:0; box-sizing:border-box;" onerror="this.src='assets/images/service_bridal.webp'">
+              <img src="${safeImg}" alt="${safeTitle}" class="cat-product-img" width="400" height="400" loading="lazy" decoding="async" style="aspect-ratio:1/1; object-fit:cover; object-position:center 20%; padding:0; box-sizing:border-box;" onerror="this.src='/assets/images/service_bridal.webp'">
               ${safeIg ? `
                 <a href="${safeIg}" target="_blank" rel="noopener noreferrer" class="cat-ig-badge" title="View original post on Instagram" onclick="event.stopPropagation();" style="position:absolute; top:12px; right:12px; background:rgba(28,27,24,0.78); color:#fff; font-size:0.72rem; font-weight:600; padding:4px 10px; border-radius:999px; backdrop-filter:blur(6px); display:flex; align-items:center; gap:5px; text-decoration:none; z-index:3; border:1px solid rgba(255,255,255,0.2);">
                   <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
@@ -805,7 +811,7 @@
                   </div>
                 ` : ''}
               </div>
-              <a href="product?id=${safeId}" class="btn-view-product">Explore Design →</a>
+              <a href="/product?id=${safeId}" class="btn-view-product">Explore Design →</a>
             </div>
           </div>
         `;
