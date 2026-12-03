@@ -467,6 +467,15 @@
     }
     footer a { color: var(--gold); text-decoration: none; }
 
+    .cat-section-heading {
+      font-family: var(--font-serif);
+      font-size: clamp(1.35rem, 2.5vw, 1.7rem);
+      font-weight: 500;
+      color: var(--ink);
+      margin: 0 0 22px;
+      letter-spacing: -0.01em;
+    }
+
     /* RESPONSIVE */
     @media (max-width: 1024px) {
       .cat-products-grid { grid-template-columns: repeat(3, 1fr); }
@@ -555,6 +564,7 @@
 
   <!-- PRODUCT SHOWCASE SECTION -->
   <section class="products-container">
+    <h2 class="cat-section-heading" id="catSectionHeading">Featured Hand Embroidered Blouses</h2>
     <div class="cat-products-grid" id="catProductsGrid">
       <!-- Dynamically populated from universal catalog + local storage additions -->
     </div>
@@ -678,9 +688,22 @@
       bar.innerHTML = html;
     }
 
-    function loadCategoryPage() {
+    function truncateCategoryTitle(catName) {
+      const clean = String(catName || '').replace(/\s+/g, ' ').trim();
+      const suffix = ' | Sree Designers';
+      const maxPrefix = 60 - suffix.length;
+      if (clean.length <= maxPrefix) return clean + suffix;
+      let cut = clean.slice(0, maxPrefix + 1);
+      const sp = cut.lastIndexOf(' ');
+      cut = sp > Math.floor(maxPrefix * 0.5) ? cut.slice(0, sp) : clean.slice(0, maxPrefix);
+      cut = cut.replace(/[\s\-–—|:;,./&]+$/, '').replace(/\s+(?:with|and|for|of|in|on|to|the|a|an)$/i, '').trim();
+      return cut + suffix;
+    }
+
+    function loadCategoryPage(isCloudRefresh) {
       const params = new URLSearchParams(window.location.search);
-      const rawCat = (params.get('cat') || 'Hand Embroidered Blouses').trim();
+      const rawParam = params.get('cat');
+      const rawCat = (rawParam || 'Hand Embroidered Blouses').trim();
       // Enforce max length to prevent parameter pollution/abuse
       const categoryName = rawCat.slice(0, 80);
 
@@ -692,7 +715,9 @@
       document.getElementById('breadcrumbCat').textContent = categoryName;
       document.getElementById('catTitle').textContent = categoryName;
       document.getElementById('catBadge').textContent = `CATEGORY · ${categoryName.toUpperCase()}`;
-      document.title = `${categoryName} Collection — Sree Designers & Boutique`;
+      if (rawParam) {
+        document.title = truncateCategoryTitle(categoryName);
+      }
 
       // Update active pill
       document.querySelectorAll('.cat-pill').forEach(pill => {
@@ -704,8 +729,28 @@
         }
       });
 
-      const items = getCategoryProducts(categoryName);
       const container = document.getElementById('catProductsGrid');
+      const sectionHeading = document.getElementById('catSectionHeading');
+      const normKey = s => String(s || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+      const hasLocalCustom = (() => {
+        try {
+          const custom = JSON.parse(localStorage.getItem('custom_showcase_items') || '[]');
+          const deleted = JSON.parse(localStorage.getItem('deleted_showcase_ids') || '[]');
+          return (Array.isArray(custom) && custom.length > 0) || (Array.isArray(deleted) && deleted.length > 0);
+        } catch (e) { return false; }
+      })();
+
+      if (!isCloudRefresh && !hasLocalCustom && container && container.dataset.ssr === 'true' && container.children.length > 0 && normKey(container.dataset.ssrCat) === normKey(categoryName)) {
+        return;
+      }
+
+      const items = getCategoryProducts(categoryName);
+      if (container) container.removeAttribute('data-ssr');
+      if (sectionHeading) {
+        sectionHeading.textContent = items && items.length > 0
+          ? `Curated ${categoryName} Designs (${items.length})`
+          : `Custom ${categoryName} Tailoring`;
+      }
 
       if (!items || items.length === 0) {
         // Customer-Facing Graceful Fallback (Properly escaped to prevent Reflected DOM XSS)
@@ -768,11 +813,16 @@
     }
 
     document.addEventListener('DOMContentLoaded', () => {
-      loadCategoryPage();
+      loadCategoryPage(false);
       if (typeof window.syncUnifiedCatalogFromCloud === 'function') {
         window.syncUnifiedCatalogFromCloud().then(items => {
           if (items && items.length) {
-            loadCategoryPage();
+            const existingIds = Array.from(document.querySelectorAll('#catProductsGrid .cat-product-card')).length;
+            const currentCat = (new URLSearchParams(window.location.search).get('cat') || 'Hand Embroidered Blouses').trim().slice(0, 80);
+            const updatedItems = getCategoryProducts(currentCat);
+            if (updatedItems.length !== existingIds) {
+              loadCategoryPage(true);
+            }
           }
         });
       }
